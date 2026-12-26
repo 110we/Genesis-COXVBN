@@ -1,0 +1,45 @@
+{
+  "protocol": "VANTHEX Tri-Mode Executable Verified CoT v2",
+  "elapsed_s": 10.71,
+  "total_written": 6220,
+  "unique_hashes": 3986,
+  "mode_breakdown": {
+    "reason": 2400,
+    "verify": 2840,
+    "fast": 980
+  },
+  "category_breakdown": {
+    "reason_zh_math": 2190,
+    "verify_code_sandbox": 240,
+    "fast_safety_zh": 280,
+    "verify_calculator": 1800,
+    "verify_server_inspect": 60,
+    "verify_memory_store": 200,
+    "fast_identity": 225,
+    "reason_cs_logic": 210,
+    "verify_web_fx": 160,
+    "verify_memory_recall": 200,
+    "verify_web_weather": 180,
+    "fast_static": 300,
+    "fast_safety_en": 175
+  },
+  "brand_leaks_dropped": 0,
+  "protocol_fails_dropped": 0,
+  "mean_protocol_reward": 2.0329,
+  "grpo_separation_check": {
+    "raw_rewards": [
+      1.7,
+      1.2,
+      -0.8,
+      -1.0
+    ],
+    "normalized_advantages": [
+      1.1972,
+      0.7771,
+      -0.9031,
+      -1.0711
+    ]
+  },
+  "output_jsonl": "/sdcard/AI工作区/AI工作区/02_Google_谷歌/Genesis-COXVBN/artifacts_cot/genesis_vanthex_verified_cot_v2.jsonl",
+  "size_mb": 3.72
+}

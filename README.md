@@ -19,10 +19,10 @@
 
 | 目录 | 核心文件 | 作用说明 |
 | :--- | :--- | :--- |
-| **`genesis_toolkit/`** | `registry.py`, `neural_memory.py`, `self_evolution.py`, `compiler_sandbox.py`, `web_engine.py`, `math_engine.py`, `memory_db.py`, `ops_inspector.py`, `run_genesis_cpu.py`, `selftest.py` | 原生工具调用与安全沙箱引擎 v1.3：联网搜索、受限 Python/C 沙箱、纯 AST 计算器、SQLite + **Titans SwiGLU 快权重神经网络长时记忆**、**STaR 可验证安全自进化与 4/4 安全闸门自动回滚**（硬锁 `allow_full_permissions=False`） |
+| **`genesis_toolkit/`** | `registry.py`, `vanthex_core.py`, `neural_memory.py`, `self_evolution.py`, `compiler_sandbox.py`, `web_engine.py`, `math_engine.py`, `memory_db.py`, `ops_inspector.py`, `run_genesis_cpu.py`, `selftest.py` | 原生工具调用与安全沙箱引擎 **v1.4.0**（融合自有 `VANTHEX-Algorithm`）：联网搜索（带 **CircuitBreaker 熔断保护**）、受限 Python/C 沙箱、纯 AST 计算器、**三轨记忆（SQLite + VANTHEX CJK-BM25 + Titans 神经快权重）**、**VANTHEX 三态可执行实证思考协议（`fast` / `reason` / `verify`）** 与 **GRPO/STaR 可验证安全自进化**（硬锁 `allow_full_permissions=False`） |
 | **`inference/`** | `run_genesis_sandbox.py`, `run_genesis_ops_agent.py` | 本地命令行沙箱推理入口与运维辅助 Agent 运行时（支持 Transformers / llama.cpp GGUF） |
-| **`studio/`** | `app.py`, `requirements.txt`, `README.md` | 魔搭创空间 / 本地 Gradio 在线聊天界面（已接入 `genesis_toolkit v1.3`） |
-| **`data_pipeline/`** | `compress_genesis_corpus.py`, `harvest_mega_opensource.py`, `harvest_sharelm_p18.py`, `build_ktwm_dataset.py`, `build_ops_agent_dataset.py`, `build_and_test_think_cot.py` | 开源语料流式收割、**自研 18-bit 无损位压缩（`4 tokens → 9 bytes`，省 43.75% 空间且支持 `O(1)` memmap 随机读）**、防过拟合对话构造与 `<think>` 思考链数据集构建 |
+| **`studio/`** | `app.py`, `requirements.txt`, `README.md` | 魔搭创空间 / 本地 Gradio 在线聊天界面（已接入 `genesis_toolkit v1.4.0` 与三态思考折叠卡片） |
+| **`data_pipeline/`** | `build_vanthex_verified_cot.py`, `compress_genesis_corpus.py`, `harvest_mega_opensource.py`, `harvest_sharelm_p18.py`, `build_ktwm_dataset.py`, `build_ops_agent_dataset.py`, `build_and_test_think_cot.py` | **自研三态可执行实证思考链组装器**（每条算术/代码轨迹均经真实沙箱实跑验证 + GRPO 奖励筛选）、开源语料流式收割、**18-bit 无损位压缩（`.p18`）** 与防过拟合对话构造 |
 | **`training/`** | `train_genesis_next_1p5b.py`, `train_1p5b_v4_antifit.py`, `train_1p5b_v5_mega_pretrain.py`, `upscale_and_train_7b_turbo.py`, `train_genesis_ops_agent_1p5b.py` | `1.54B` 从零随机初始化全参预训练、反过拟合 Stage 2、V5 224M 续训、以及 **`1.54B → 7.21B`（2× HyperCloning 宽扩 + 8 层 Llama-Pro 零残差深扩）**全参无限制训练引擎 |
 | **`docs/`** | `Genesis-COXVBN-Tech-Spec-Reviewed.md` | 评审修订版架构表、训练稳定性表与独立验证集 Zero-Shot 评测表 |
 

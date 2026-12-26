@@ -19,6 +19,7 @@ from .compiler_sandbox import compile_and_run
 from .math_engine import evaluate_math
 from .memory_db import GenesisMemoryDB
 from .ops_inspector import inspect_server, plan_service_control
+from .vanthex_core import CJKBM25Index, CircuitBreaker, VanthexCoTProtocol
 from .web_engine import web_search
 
 try:
@@ -66,6 +67,9 @@ class GenesisToolkit:
             if GenesisSelfEvolution is not None
             else None
         )
+        # VANTHEX-Algorithm integration (v1.4.0): fault-isolating circuit breaker for external web calls
+        self.web_breaker = CircuitBreaker(failure_threshold=4, reset_timeout=25.0, half_open_max_calls=1)
+        self.cot_protocol = VanthexCoTProtocol()
 
     def list_tools(self) -> list[str]:
         return [
@@ -78,6 +82,7 @@ class GenesisToolkit:
             "memory_delete",
             "neural_memory_stats",
             "evolution_status",
+            "tool_health",
             "server_inspect",
             "service_control",
             "ai_orchestrator",
@@ -103,7 +108,19 @@ class GenesisToolkit:
         if name == "code_compiler":
             return compile_and_run(str(args.get("language", "python")), str(args.get("code", "")))
         if name == "web_search":
-            return web_search(str(args.get("query", "")))
+            if not self.web_breaker.allow_request():
+                return {
+                    "ok": False,
+                    "error": "web_search circuit breaker OPEN (temporary cooldown)",
+                    "breaker": self.web_breaker.snapshot(),
+                }
+            res = web_search(str(args.get("query", "")))
+            if res.get("ok"):
+                self.web_breaker.record_success()
+            else:
+                self.web_breaker.record_failure()
+            res["breaker"] = self.web_breaker.snapshot()
+            return res
         if name == "memory_store":
             k, v, tag = str(args.get("key", "")), str(args.get("value", "")), str(args.get("tag", "general"))
             sql_res = self.memory.store(k, v, tag)
@@ -119,6 +136,24 @@ class GenesisToolkit:
         if name in ("memory_recall", "memory_list"):
             q = str(args.get("query", ""))
             sql_res = self.memory.recall(q)
+            # Track 2: VANTHEX CJK-BM25 lexical scoring across all stored SQLite memories
+            bm25_hits = []
+            if q:
+                all_rows = self.memory.recall("").get("matches", [])
+                if all_rows:
+                    docs = [(r["key"], f"{r['key']} {r['value']} {r.get('tag', '')}") for r in all_rows]
+                    row_map = {r["key"]: r for r in all_rows}
+                    idx = CJKBM25Index(docs)
+                    for k_hit, score in idx.search(q, limit=3):
+                        item = dict(row_map[k_hit])
+                        item["bm25_score"] = score
+                        bm25_hits.append(item)
+            if bm25_hits:
+                sql_res["bm25_matches"] = bm25_hits
+                if not sql_res.get("found"):
+                    sql_res["found"] = True
+                    sql_res["matches"] = bm25_hits
+            # Track 3: Titans Neural Long-Term Fast-Weight Associative Recall
             if self.neural_memory is not None and q:
                 n_res = self.neural_memory.recall(q, top_k=3)
                 sql_res["neural_matches"] = n_res.get("matches", [])
@@ -126,6 +161,19 @@ class GenesisToolkit:
                     sql_res["found"] = True
                     sql_res["matches"] = n_res["matches"]
             return sql_res
+        if name == "tool_health":
+            return {
+                "ok": True,
+                "version": "1.4.0",
+                "policy": self.policy,
+                "web_breaker": self.web_breaker.snapshot(),
+                "memory_tracks": [
+                    "sqlite_exact",
+                    "vanthex_cjk_bm25",
+                    "titans_neural_memory" if self.neural_memory is not None else "titans_unavailable",
+                ],
+                "cot_modes": ["fast", "reason", "verify"],
+            }
         if name == "neural_memory_stats":
             return self.neural_memory.stats() if self.neural_memory is not None else {"ok": False, "error": "torch unavailable"}
         if name == "evolution_status":

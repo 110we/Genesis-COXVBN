@@ -16,5 +16,6 @@ cookies.json
 genesis_memory.db
 genesis_memory.neural.pt
 genesis_ops_memory.json
+artifacts_cot/*.jsonl
 .venv/
 venv/

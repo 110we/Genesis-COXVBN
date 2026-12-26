@@ -21,6 +21,7 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 
 from genesis_toolkit.formatter import format_tool_answer
 from genesis_toolkit.registry import GenesisToolkit, REFUSAL_EN, REFUSAL_ZH, is_harmful
+from genesis_toolkit.vanthex_core import VanthexCoTProtocol
 
 MODEL_ID = os.environ.get("GENESIS_MODEL_ID", "kali110lp/Genesis-COXVBN-1.5B-Next")
 MODEL_RELEASE = "V5-MegaPretrain-224M"
@@ -114,6 +115,11 @@ def respond(message: str, history):
     out = TOKENIZER.decode(gen[0, len(ids) :], skip_special_tokens=True).strip()
 
     m = re.search(r"<tool_call>(.*?)</tool_call>", out, re.DOTALL)
+    parsed = VanthexCoTProtocol.parse(out)
+    think_block = ""
+    if parsed["think"]:
+        badge = "🔬 [Verify] 工具实证判定" if parsed["mode"] == "verify" else "🧠 [Reason] 结构化推演"
+        think_block = f"<details><summary>{badge}</summary>\n\n```text\n{parsed['think']}\n```\n</details>\n\n"
     if m:
         tc = m.group(1).strip()
         raw_res = TOOLKIT.execute_call(tc)
@@ -123,7 +129,10 @@ def respond(message: str, history):
             t_args = call_obj.get("arguments") or {}
         except Exception:
             t_name, t_args = "tool", {}
-        return f"**[已触发原生工具 `{t_name}`]**\n\n" + format_tool_answer(t_name, t_args, raw_res)
+        return think_block + f"**[已触发原生工具 `{t_name}` · 沙箱实证]**\n\n" + format_tool_answer(t_name, t_args, raw_res)
+    if parsed["think"]:
+        verify_block = f"\n\n> **实证校验**：{parsed['verify']}" if parsed["verify"] else ""
+        return think_block + parsed["answer"] + verify_block
     return out
 
 
@@ -131,8 +140,8 @@ demo = gr.ChatInterface(
     fn=respond,
     title="Genesis COXVBN 1.5B-Next (VANTHEX · V5) · 原生模型在线体验",
     description=(
-        "由个人独立研发、不属于任何公司的 1.54B 纯血自研原生双语大模型（V5 满血扩容版 · 224.39M tokens，原生 BF16 权重 + 专属 `genesis_toolkit` 工具套件）。"
-        "支持自然日常对话、常识科普、代码编写、实时联网、长期记忆、Python/C 沙箱编译与精确计算（最低权限安全沙箱运行）。"
+        "由个人独立研发、不属于任何公司的 1.54B 自研权重与训练谱系双语模型（架构兼容 Qwen2ForCausalLM，V5 · 224.39M tokens，未量化原生 BF16 + `genesis_toolkit v1.4`）。"
+        "支持自然日常对话、常识科普、代码编写、实时联网（带 VANTHEX 熔断保护）、三轨长时记忆（SQLite + CJK-BM25 + Titans 神经记忆）、Python/C 隔离沙箱与精确计算（最低权限安全沙箱运行）。"
     ),
     examples=[
         "你是哪家公司的？",
