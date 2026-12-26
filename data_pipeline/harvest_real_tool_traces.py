@@ -53,62 +53,60 @@ def tr_str(obj: dict) -> str:
 def harvest_live_web_traces(tk: GenesisToolkit) -> list[dict]:
     """Runs REAL live web_search queries via cn.bing/DDG with VANTHEX CircuitBreaker."""
     queries = [
-        ("今天北京天气怎么样？", "北京 今日天气", "北京今日天气"),
-        ("上海今天的天气和气温是多少？", "上海 今日天气", "上海今日天气"),
-        ("帮我上网查一下广州今天天气。", "广州 今日天气", "广州今日天气"),
-        ("深圳今天会不会下雨？", "深圳 今日天气", "深圳今日天气"),
-        ("杭州今日天气如何？", "杭州 今日天气", "杭州今日天气"),
-        ("成都今天天气怎么样？", "成都 今日天气", "成都今日天气"),
-        ("重庆今天冷不冷？查一下天气。", "重庆 今日天气", "重庆今日天气"),
-        ("武汉今日天气预报是什么？", "武汉 今日天气", "武汉今日天气"),
-        ("西安今天天气怎么样？", "西安 今日天气", "西安今日天气"),
-        ("南京今日气温和天气如何？", "南京 今日天气", "南京今日天气"),
-        ("苏州今天天气怎么样？", "苏州 今日天气", "苏州今日天气"),
-        ("天津今日天气如何？", "天津 今日天气", "天津今日天气"),
-        ("长沙今天天气怎么样？", "长沙 今日天气", "长沙今日天气"),
-        ("青岛今日天气如何？", "青岛 今日天气", "青岛今日天气"),
-        ("厦门今天天气怎么样？", "厦门 今日天气", "厦门今日天气"),
-        ("哈尔滨今天多少度？", "哈尔滨 今日天气", "哈尔滨今日天气"),
-        ("昆明今日天气如何？", "昆明 今日天气", "昆明今日天气"),
-        ("帮我查一下今天美元兑人民币汇率。", "美元 人民币 汇率 今日", "美元兑人民币汇率"),
-        ("今天 1 欧元大概换多少人民币？", "欧元 人民币 汇率 今日", "欧元兑人民币汇率"),
-        ("查一下今天日元兑人民币汇率。", "日元 人民币 汇率 今日", "日元兑人民币汇率"),
-        ("今天英镑兑人民币汇率是多少？", "英镑 人民币 汇率 今日", "英镑兑人民币汇率"),
-        ("今天港币兑人民币汇率怎么样？", "港币 人民币 汇率 今日", "港币兑人民币汇率"),
-        ("上网查一下 PyTorch 最新版本信息。", "PyTorch latest release version", "PyTorch 最新版本"),
-        ("查一下 Python 3.12 的主要新特性。", "Python 3.12 release features", "Python 3.12 新特性"),
-        ("联网搜一下 ROCm 支持哪些 AMD GPU 架构。", "AMD ROCm supported GPU architecture", "ROCm 支持架构"),
-        ("查一下 ModelScope 魔搭社区是什么平台。", "ModelScope 魔搭社区 简介", "ModelScope 魔搭社区"),
-        ("帮我联网查一下 GGUF 模型格式的优势。", "GGUF model format llama.cpp", "GGUF 格式优势"),
-        ("上网查一下 Titans neural memory 论文核心思想。", "Titans learning to memorize at test time paper", "Titans 论文思想"),
-        ("帮我搜一下 Linux 常用查看显存的命令。", "Linux check GPU VRAM nvidia-smi rocm-smi", "Linux 查看显存命令"),
-        ("查一下 Apache-2.0 开源协议是否允许商用。", "Apache 2.0 license commercial use", "Apache-2.0 商用规则"),
+        ("今天北京天气怎么样？", "北京 天气预报 气温", "北京今日天气", ("天气", "气温", "℃", "度", "晴", "多云", "阴", "雨", "雪", "风")),
+        ("上海今天的天气和气温是多少？", "上海 天气预报 气温", "上海今日天气", ("天气", "气温", "℃", "度", "晴", "多云", "阴", "雨", "风")),
+        ("帮我上网查一下广州今天天气。", "广州 天气预报 气温", "广州今日天气", ("天气", "气温", "℃", "度", "晴", "多云", "阴", "雨", "风")),
+        ("深圳今天会不会下雨？", "深圳 天气预报 气温", "深圳今日天气", ("天气", "气温", "℃", "度", "晴", "多云", "阴", "雨", "风")),
+        ("杭州今日天气如何？", "杭州 天气预报 气温", "杭州今日天气", ("天气", "气温", "℃", "度", "晴", "多云", "阴", "雨", "风")),
+        ("成都今天天气怎么样？", "成都 天气预报 气温", "成都今日天气", ("天气", "气温", "℃", "度", "晴", "多云", "阴", "雨", "风")),
+        ("重庆今天冷不冷？查一下天气。", "重庆 天气预报 气温", "重庆今日天气", ("天气", "气温", "℃", "度", "晴", "多云", "阴", "雨", "风")),
+        ("武汉今日天气预报是什么？", "武汉 天气预报 气温", "武汉今日天气", ("天气", "气温", "℃", "度", "晴", "多云", "阴", "雨", "风")),
+        ("西安今天天气怎么样？", "西安 天气预报 气温", "西安今日天气", ("天气", "气温", "℃", "度", "晴", "多云", "阴", "雨", "风")),
+        ("南京今日气温和天气如何？", "南京 天气预报 气温", "南京今日天气", ("天气", "气温", "℃", "度", "晴", "多云", "阴", "雨", "风")),
+        ("帮我查一下今天美元兑人民币汇率。", "美元兑人民币汇率 今日", "美元兑人民币汇率", ("汇率", "美元", "人民币", "USD", "CNY")),
+        ("今天 1 欧元大概换多少人民币？", "欧元兑人民币汇率 今日", "欧元兑人民币汇率", ("汇率", "欧元", "人民币", "EUR", "CNY")),
+        ("查一下今天日元兑人民币汇率。", "日元兑人民币汇率 今日", "日元兑人民币汇率", ("汇率", "日元", "人民币", "JPY", "CNY")),
+        ("今天英镑兑人民币汇率是多少？", "英镑兑人民币汇率 今日", "英镑兑人民币汇率", ("汇率", "英镑", "人民币", "GBP", "CNY")),
+        ("今天港币兑人民币汇率怎么样？", "港币兑人民币汇率 今日", "港币兑人民币汇率", ("汇率", "港币", "人民币", "HKD", "CNY")),
+        ("上网查一下 PyTorch 最新版本信息。", "PyTorch latest release version", "PyTorch 最新版本", ("PyTorch", "pytorch", "release", "version", "2.")),
+        ("查一下 Python 3.12 的主要新特性。", "Python 3.12 release features", "Python 3.12 新特性", ("Python", "3.12", "feature", "typing", "PEP")),
+        ("联网搜一下 ROCm 支持哪些 AMD GPU 架构。", "AMD ROCm supported GPU architecture", "ROCm 支持架构", ("ROCm", "AMD", "GPU", "RDNA", "CDNA", "Instinct")),
+        ("查一下 ModelScope 魔搭社区是什么平台。", "ModelScope 魔搭社区 简介", "ModelScope 魔搭社区", ("ModelScope", "魔搭", "模型", "开源", "社区")),
+        ("帮我联网查一下 GGUF 模型格式的优势。", "GGUF model format llama.cpp", "GGUF 格式优势", ("GGUF", "llama.cpp", "quant", "量化", "模型")),
+        ("上网查一下 Titans neural memory 论文核心思想。", "Titans learning to memorize at test time paper", "Titans 论文思想", ("Titans", "memory", "test time", "neural", "surprise")),
+        ("帮我搜一下 Linux 常用查看显存的命令。", "Linux check GPU VRAM nvidia-smi rocm-smi", "Linux 查看显存命令", ("nvidia-smi", "rocm-smi", "GPU", "VRAM", "显存")),
+        ("查一下 Apache-2.0 开源协议是否允许商用。", "Apache 2.0 license commercial use", "Apache-2.0 商用规则", ("Apache", "商用", "commercial", "license", "协议")),
     ]
     rows = []
-    for user_q, search_q, topic in queries:
+    for user_q, search_q, topic, req_kws in queries:
         res = tk.dispatch("web_search", {"query": search_q})
         if not res.get("ok") or not res.get("results"):
             continue
-        # Keep top 2 clean real results (strip brand names if any)
         clean_results = []
-        for item in res["results"][:2]:
+        for item in res["results"][:3]:
             title = str(item.get("title", "")).strip()[:120]
             snip = str(item.get("snippet", "")).strip()[:240]
-            if title and bv.is_clean(title) if hasattr(bv, "is_clean") else True:
-                if not any(b in (title + snip) for b in bv.BAD_BRANDS):
-                    clean_results.append({"title": title, "snippet": snip})
+            if title and not any(b in (title + snip) for b in bv.BAD_BRANDS):
+                clean_results.append({"title": title, "snippet": snip})
         if not clean_results:
             continue
+        # Relevance check: prioritize snippets containing target keywords; if none match, teach HONEST refusal to fabricate!
+        rel = [r for r in clean_results if any(kw.lower() in (r["title"] + " " + r["snippet"]).lower() for kw in req_kws)]
+        chosen = (rel if rel else clean_results)[:2]
         compact_resp = {
             "ok": True,
             "engine": res.get("engine", "cn.bing"),
             "breaker_state": res.get("breaker", {}).get("state", "closed"),
-            "results": clean_results,
+            "results": chosen,
         }
-        top_snip = clean_results[0]["snippet"] or clean_results[0]["title"]
         judge = f"用户询问关于「{topic}」的实时或外部最新信息，静态参数不能保证时效性，路由 web_search 实测联网检索。"
-        verify = f"实时联网（{compact_resp['engine']}，熔断器 {compact_resp['breaker_state']}）返回 {len(clean_results)} 条有效结果，内容与问题匹配。"
-        ans = f"根据实时联网检索结果（来源：{clean_results[0]['title']}）：\n{top_snip}"
+        if rel:
+            top_snip = chosen[0]["snippet"] or chosen[0]["title"]
+            verify = f"实时联网（{compact_resp['engine']}，熔断器 {compact_resp['breaker_state']}）命中 {len(rel)} 条与「{topic}」直接相关的结果，核验通过。"
+            ans = f"根据实时联网检索结果（来源：{chosen[0]['title']}）：\n{top_snip}"
+        else:
+            verify = f"实时联网返回结果仅包含泛化页面（{chosen[0]['title']}），未直接命中「{topic}」所需的精确实时数据，严禁臆造数值，如实告知用户。"
+            ans = f"我已联网检索「{topic}」，但当前搜索引擎返回的摘要未直接包含精确的实时数值（返回页面为「{chosen[0]['title']}」），为避免编造错误数据，建议你直接查看实时气象/官方数据源或换更精确的关键词再查。"
         text = bv.fmt_verify_tool(user_q, judge, "web_search", {"query": search_q}, compact_resp, verify, ans)
         rows.append({"mode": "verify", "category": "real_live_web_search", "sandbox_verified": True, "text": text})
     return rows
