@@ -1,0 +1,43 @@
+{
+  "protocol": "VANTHEX 100% Real-Executed Tool & Multi-Turn CoT Master v3",
+  "elapsed_s": 71.24,
+  "real_live_unique_harvested": {
+    "real_live_web_search": 30,
+    "real_multiturn_3track_memory": 180,
+    "real_self_debug_sandbox": 120,
+    "real_multiturn_ops_safety": 60,
+    "total_unique_real_traces": 390
+  },
+  "master_v3_total_rows": 41380,
+  "master_v3_unique_hashes": 38852,
+  "master_v3_modes": {
+    "reason": 19000,
+    "verify": 3400,
+    "fast": 18980
+  },
+  "master_v3_categories": {
+    "reason_en_metamath": 16000,
+    "reason_zh_math": 2790,
+    "real_live_web_search": 120,
+    "fast_general_sharelm": 8000,
+    "fast_general_v4": 10000,
+    "verify_code_sandbox": 280,
+    "verify_calculator": 2200,
+    "fast_safety_zh": 280,
+    "real_multiturn_ops_safety": 120,
+    "fast_safety_en": 175,
+    "real_multiturn_3track_memory": 360,
+    "verify_c_sandbox": 80,
+    "real_self_debug_sandbox": 240,
+    "reason_cs_logic": 210,
+    "fast_identity": 225,
+    "fast_static": 300
+  },
+  "synthetic_tool_rows_remaining": 0,
+  "outputs": {
+    "real_only_jsonl": "/mnt/workspace/genesis_shared/genesis_real_tool_multiturn_v3.jsonl",
+    "real_only_mb": 0.71,
+    "master_v3_jsonl": "/mnt/workspace/genesis_shared/genesis_vanthex_cot_master_v3.jsonl",
+    "master_v3_mb": 39.72
+  }
+}
