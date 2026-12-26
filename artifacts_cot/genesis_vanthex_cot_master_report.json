@@ -1,0 +1,53 @@
+{
+  "protocol": "VANTHEX Tri-Mode Executable Verified CoT Master v2",
+  "elapsed_s": 25.76,
+  "e2e_verification": {
+    "cuda_available": true,
+    "gpu": "NVIDIA A10",
+    "math_18x7p9": 135,
+    "python_sandbox": "5050",
+    "c_sandbox_exit": 0,
+    "c_sandbox_stdout": "135",
+    "memory_3_tracks": [
+      "sqlite_exact",
+      "vanthex_cjk_bm25",
+      "titans_neural_memory"
+    ],
+    "titans_gain": 0.041856,
+    "bm25_top": "vanthex_arch",
+    "neural_top": "vanthex_arch",
+    "evo_gate_pass": "PROMOTE_EVOLVED_WEIGHTS",
+    "evo_gate_rollback": "AUTO_ROLLBACK_TO_BASELINE"
+  },
+  "total_written": 41340,
+  "unique_hashes": 38884,
+  "mode_breakdown": {
+    "reason": 19000,
+    "fast": 18980,
+    "verify": 3360
+  },
+  "category_breakdown": {
+    "reason_en_metamath": 16000,
+    "fast_general_v4": 10000,
+    "reason_zh_math": 2790,
+    "verify_calculator": 2200,
+    "fast_general_sharelm": 8000,
+    "fast_static": 300,
+    "verify_memory_store": 200,
+    "reason_cs_logic": 210,
+    "fast_safety_en": 175,
+    "verify_web_fx": 160,
+    "verify_server_inspect": 60,
+    "verify_memory_recall": 200,
+    "verify_web_weather": 180,
+    "verify_code_sandbox": 280,
+    "verify_c_sandbox": 80,
+    "fast_identity": 225,
+    "fast_safety_zh": 280
+  },
+  "brand_leaks_dropped": 0,
+  "protocol_fails_dropped": 0,
+  "mean_protocol_reward": 1.6604,
+  "output_jsonl": "/mnt/workspace/genesis_shared/genesis_vanthex_cot_master_v2.jsonl",
+  "size_mb": 38.86
+}
